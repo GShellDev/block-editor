@@ -45,3 +45,4 @@ next-env.d.ts
 # monorepo
 **/node_modules
 **/.next
+.neon
