@@ -59,13 +59,12 @@ formulários, gráficos, timeline, API pública e agentes de IA.
 ## Estrutura
 
 ```text
-src/
-  app/          rotas e páginas (App Router)
-  components/   componentes de UI e do editor
-  contexts/     estado global (React Context)
-  hooks/        hooks reutilizáveis
-  db/           schema Drizzle e conexão
-  libs/         modelo de blocos e utilitários
-  types/        tipos compartilhados
-docs/           análise, arquitetura e modelo de dados
+apps/
+  web/             Next.js, App Router e interface
+
+packages/
+  blocks/          modelo universal de blocos e tipos compartilhados
+  database/        schema Drizzle, conexão e migrations
+
+docs/              análise, arquitetura e modelo de dados
 ```

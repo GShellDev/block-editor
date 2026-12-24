@@ -1,0 +1,25 @@
+{
+    "name": "@block-editor/database",
+    "version": "0.1.0",
+    "private": true,
+    "type": "module",
+    "exports": {
+        ".": "./src/index.ts",
+        "./schema": "./src/schema.ts"
+    },
+    "scripts": {
+        "db:generate": "drizzle-kit generate",
+        "db:migrate": "drizzle-kit migrate",
+        "db:studio": "drizzle-kit studio",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "drizzle-orm": "^0.45.2",
+        "postgres": "^3.4.11"
+    },
+    "devDependencies": {
+        "@types/node": "^20.19.43",
+        "drizzle-kit": "^0.31.11",
+        "typescript": "^5.9.3"
+    }
+}

@@ -1,28 +1,14 @@
 {
     "author": "Guilherme Augusto Frotas Sales (https://github.com/Frotas)",
-    "dependencies": {
-        "drizzle-orm": "^0.44.7",
-        "next": "16.5.3",
-        "postgres": "^3.4.11",
-        "react": "19.3.1",
-        "react-dom": "19.3.1"
-    },
-    "description": "Workspace colaborativo baseado em blocos: páginas, databases e views em um único modelo de dados.",
+    "description": "Monorepo do workspace colaborativo por blocos.",
     "devDependencies": {
         "@commitlint/cli": "^19.8.1",
         "@commitlint/config-conventional": "^19.8.1",
-        "@tailwindcss/postcss": "^4.3.5",
-        "@types/node": "^20.19.43",
-        "@types/react": "^19.3.4",
-        "@types/react-dom": "^19.3.0",
-        "clsx": "^2.1.1",
-        "drizzle-kit": "^0.31.11",
         "eslint": "^9.39.5",
         "eslint-config-next": "16.5.3",
         "husky": "^9.1.7",
         "lint-staged": "^15.5.2",
-        "tailwind-merge": "^3.7.3",
-        "tailwindcss": "^4.3.5",
+        "next": "16.5.3",
         "typescript": "^5.9.3"
     },
     "engines": {
@@ -42,8 +28,8 @@
     ],
     "license": "MIT",
     "lint-staged": {
-        "*.{js,jsx,ts,tsx,mjs,cjs}": [
-            "eslint --fix"
+        "apps/web/**/*.{js,jsx,ts,tsx,mjs,cjs}": [
+            "eslint --config apps/web/eslint.config.mjs --fix"
         ]
     },
     "name": "block-editor",
@@ -54,17 +40,17 @@
         "url": "https://github.com/Frotas/block-editor.git"
     },
     "scripts": {
-        "build": "next build",
+        "build": "pnpm --filter @block-editor/web build",
         "check": "pnpm lint && pnpm typecheck",
-        "db:generate": "drizzle-kit generate",
-        "db:migrate": "drizzle-kit migrate",
-        "db:studio": "drizzle-kit studio",
-        "dev": "next dev",
-        "lint": "eslint",
+        "db:generate": "pnpm --filter @block-editor/database db:generate",
+        "db:migrate": "pnpm --filter @block-editor/database db:migrate",
+        "db:studio": "pnpm --filter @block-editor/database db:studio",
+        "dev": "pnpm --filter @block-editor/web dev",
+        "lint": "pnpm --filter @block-editor/web lint",
         "lint-staged": "lint-staged",
         "prepare": "husky",
-        "start": "next start",
-        "typecheck": "tsc --noEmit"
+        "start": "pnpm --filter @block-editor/web start",
+        "typecheck": "pnpm -r --if-present typecheck"
     },
     "version": "0.1.0"
 }

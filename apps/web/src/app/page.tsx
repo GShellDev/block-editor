@@ -1,3 +1,5 @@
+import { BLOCK_TYPES } from "@block-editor/blocks";
+
 const pages = [
   { icon: "🏠", title: "Início", active: true },
   { icon: "📚", title: "Wiki do projeto" },
@@ -65,7 +67,8 @@ export default function HomePage() {
             💡 Este é o esqueleto do projeto. A análise que originou a
             arquitetura está em <code>docs/analise-notion.md</code>, as
             decisões em <code>docs/arquitetura.md</code> e o modelo de dados
-            em <code>docs/modelo-de-dados.md</code>.
+            em <code>docs/modelo-de-dados.md</code>. O modelo inicial já
+            define {BLOCK_TYPES.length} tipos de bloco.
           </div>
 
           <h2 className="mt-8 text-2xl font-semibold">Roadmap</h2>
