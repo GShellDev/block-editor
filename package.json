@@ -2,12 +2,12 @@
     "author": "Guilherme Augusto Frotas Sales (https://github.com/Frotas)",
     "dependencies": {
         "drizzle-orm": "^0.44.0",
-        "next": "16.2.3",
+        "next": "16.5.3",
         "postgres": "^3.4.0",
-        "react": "19.2.3",
-        "react-dom": "19.2.3"
+        "react": "19.3.1",
+        "react-dom": "19.3.1"
     },
-    "description": "Workspace colaborativo baseado em blocos: p\u00e1ginas, databases e views em um \u00fanico modelo de dados.",
+    "description": "Workspace colaborativo baseado em blocos: páginas, databases e views em um único modelo de dados.",
     "devDependencies": {
         "@commitlint/cli": "^19.8.1",
         "@commitlint/config-conventional": "^19.8.1",
@@ -18,7 +18,7 @@
         "clsx": "^2.1.1",
         "drizzle-kit": "^0.31.0",
         "eslint": "^9",
-        "eslint-config-next": "16.2.3",
+        "eslint-config-next": "16.5.3",
         "husky": "^9.1.7",
         "lint-staged": "^15.4.3",
         "tailwind-merge": "^3.5.0",
