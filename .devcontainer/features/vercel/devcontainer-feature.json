@@ -1,0 +1,37 @@
+{
+  "id": "vercel-cli",
+  "name": "Vercel CLI",
+  "version": "0.1.0",
+  "description": "Vercel CLI development environment",
+  "keywords": ["Vercel", "NodeJS"],
+  "installsAfter": [
+    "ghcr.io/devcontainers/features/common-utils",
+    "ghcr.io/devcontainers/features/node"
+  ],
+  "mounts": [
+    {
+      "source": "devenv-pnpm-store",
+      "target": "/home/${containerEnv:remoteUser}/.pnpm-store",
+      "type": "volume"
+    }
+  ],
+  "options": {
+    "version": {
+      "description": "Vercel CLI version to install. Use 'latest' to install the latest version.",
+      "type": "string",
+      "default": "latest"
+    },
+    "installVercelCLI": {
+      "description": "Whether to install the Vercel CLI.",
+      "type": "boolean",
+      "default": false
+    },
+    "packageManager": {
+      "description": "Package manager to install (npm, pnpm, or yarn).",
+      "type": "string",
+      "default": "npm",
+      "enum": ["npm", "pnpm", "yarn"]
+    }
+  }
+}
+
