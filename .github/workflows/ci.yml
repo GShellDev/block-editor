@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, development]
   pull_request:
 
 jobs:
@@ -15,9 +15,7 @@ jobs:
         with:
           node-version: 22
           cache: pnpm
-      # --no-frozen-lockfile até o pnpm-lock.yaml ser sincronizado
-      # com as dependências de banco (drizzle-orm/postgres/drizzle-kit)
-      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
