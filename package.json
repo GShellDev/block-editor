@@ -1,62 +1,70 @@
 {
-  "name": "nextjs-codespaces-template",
-  "version": "0.1.0",
-  "description": "Um template robusto e moderno de Next.js configurado com melhores práticas, TypeScript, Tailwind CSS e ESLint",
-  "author": "GShellDev <contact-me@gshelldev.com> (https://github.com/GShellDev)",
-  "license": "MIT",
-  "homepage": "https://github.com/GShellDev/nextjs-codespaces-template",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/GShellDev/nextjs-codespaces-template.git"
-  },
-  "keywords": [
-    "nextjs",
-    "template",
-    "react",
-    "typescript",
-    "tailwindcss",
-    "eslint"
-  ],
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "check": "pnpm lint && pnpm typecheck",
-    "prepare": "husky",
-    "lint-staged": "lint-staged"
-  },
-  "engines": {
-    "node": ">=20.9.0",
-    "pnpm": ">=10"
-  },
-  "dependencies": {
-    "next": "16.2.3",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
-  },
-  "devDependencies": {
-    "@commitlint/cli": "^19.8.1",
-    "@commitlint/config-conventional": "^19.8.1",
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "clsx": "^2.1.1",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.3",
-    "husky": "^9.1.7",
-    "lint-staged": "^15.4.3",
-    "tailwind-merge": "^3.5.0",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  },
-  "lint-staged": {
-    "*.{js,jsx,ts,tsx,mjs,cjs}": [
-      "eslint --fix"
-    ]
-  },
-  "packageManager": "pnpm@10.28.2"
+    "author": "Guilherme Augusto Frotas Sales (https://github.com/Frotas)",
+    "dependencies": {
+        "drizzle-orm": "^0.44.0",
+        "next": "16.2.3",
+        "postgres": "^3.4.0",
+        "react": "19.2.3",
+        "react-dom": "19.2.3"
+    },
+    "description": "Workspace colaborativo baseado em blocos: p\u00e1ginas, databases e views em um \u00fanico modelo de dados.",
+    "devDependencies": {
+        "@commitlint/cli": "^19.8.1",
+        "@commitlint/config-conventional": "^19.8.1",
+        "@tailwindcss/postcss": "^4",
+        "@types/node": "^20",
+        "@types/react": "^19",
+        "@types/react-dom": "^19",
+        "clsx": "^2.1.1",
+        "drizzle-kit": "^0.31.0",
+        "eslint": "^9",
+        "eslint-config-next": "16.2.3",
+        "husky": "^9.1.7",
+        "lint-staged": "^15.4.3",
+        "tailwind-merge": "^3.5.0",
+        "tailwindcss": "^4",
+        "typescript": "^5"
+    },
+    "engines": {
+        "node": ">=20.9.0",
+        "pnpm": ">=10"
+    },
+    "homepage": "https://github.com/Frotas/block-editor",
+    "keywords": [
+        "nextjs",
+        "react",
+        "typescript",
+        "tailwindcss",
+        "block-editor",
+        "workspace",
+        "postgresql",
+        "drizzle"
+    ],
+    "license": "MIT",
+    "lint-staged": {
+        "*.{js,jsx,ts,tsx,mjs,cjs}": [
+            "eslint --fix"
+        ]
+    },
+    "name": "block-editor",
+    "packageManager": "pnpm@10.28.2",
+    "private": true,
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/Frotas/block-editor.git"
+    },
+    "scripts": {
+        "build": "next build",
+        "check": "pnpm lint && pnpm typecheck",
+        "db:generate": "drizzle-kit generate",
+        "db:migrate": "drizzle-kit migrate",
+        "db:studio": "drizzle-kit studio",
+        "dev": "next dev",
+        "lint": "eslint",
+        "lint-staged": "lint-staged",
+        "prepare": "husky",
+        "start": "next start",
+        "typecheck": "tsc --noEmit"
+    },
+    "version": "0.1.0"
 }
