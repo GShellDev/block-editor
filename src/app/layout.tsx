@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Next.js Template",
-  description: "Template base para projetos Next.js com TypeScript e Tailwind CSS",
+  title: "Block Editor — workspace por blocos",
+  description:
+    "Workspace colaborativo em que páginas, databases e views nascem do mesmo modelo: tudo é um bloco.",
 };
 
 export default function RootLayout({
