@@ -20,3 +20,7 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm build
+        env:
+          DATABASE_URL: postgres://ci:ci@localhost:5432/ci
+          NEON_AUTH_BASE_URL: https://example.invalid/auth
+          NEON_AUTH_COOKIE_SECRET: ci-only-dummy-secret-at-least-32-chars
