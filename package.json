@@ -1,9 +1,9 @@
 {
     "author": "Guilherme Augusto Frotas Sales (https://github.com/Frotas)",
     "dependencies": {
-        "drizzle-orm": "^0.44.0",
+        "drizzle-orm": "^0.44.7",
         "next": "16.5.3",
-        "postgres": "^3.4.0",
+        "postgres": "^3.4.11",
         "react": "19.3.1",
         "react-dom": "19.3.1"
     },
@@ -11,19 +11,19 @@
     "devDependencies": {
         "@commitlint/cli": "^19.8.1",
         "@commitlint/config-conventional": "^19.8.1",
-        "@tailwindcss/postcss": "^4",
-        "@types/node": "^20",
-        "@types/react": "^19",
-        "@types/react-dom": "^19",
+        "@tailwindcss/postcss": "^4.3.5",
+        "@types/node": "^20.19.43",
+        "@types/react": "^19.3.4",
+        "@types/react-dom": "^19.3.0",
         "clsx": "^2.1.1",
-        "drizzle-kit": "^0.31.0",
-        "eslint": "^9",
+        "drizzle-kit": "^0.31.11",
+        "eslint": "^9.39.5",
         "eslint-config-next": "16.5.3",
         "husky": "^9.1.7",
-        "lint-staged": "^15.4.3",
-        "tailwind-merge": "^3.5.0",
-        "tailwindcss": "^4",
-        "typescript": "^5"
+        "lint-staged": "^15.5.2",
+        "tailwind-merge": "^3.7.3",
+        "tailwindcss": "^4.3.5",
+        "typescript": "^5.9.3"
     },
     "engines": {
         "node": ">=20.9.0",
