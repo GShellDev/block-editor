@@ -1,271 +1,71 @@
-# 📦 Next.js Template
+# 🧱 Block Editor — workspace por blocos
 
-Um template robusto e moderno de [Next.js](https://nextjs.org) configurado com as melhores práticas, estrutura profissional e ferramentas de desenvolvimento produtivas.
+Workspace colaborativo inspirado no Notion, construído como projeto de
+portfólio: páginas, databases e views nascem de **um único modelo de
+dados — tudo é um bloco**.
 
----
+> Projeto de estudo/portfólio, sem afiliação com a Notion Labs. Nome,
+> identidade e interface próprios.
 
-## ✨ Características
+## A ideia
 
-- ⚡ **Next.js 16** - Framework React moderno com App Router
-- 🎨 **Tailwind CSS 4** - Utility-first CSS framework
-- 📘 **TypeScript** - Type safety e melhor experiência de desenvolvimento
-- ✅ **ESLint** - Análise estática de código
-- 🎯 **Estrutura escalável** - Pastas organizadas para componentes, hooks, contextos e utilities
-- 🔄 **Hot Reload** - Atualização automática durante desenvolvimento
-- 📱 **Responsivo** - Design mobile-first pronto para usar
+Parágrafo, imagem, página e linha de database são o mesmo registro:
+`id`, `type`, `properties`, filhos ordenados e um pai usado para
+herança de permissões. Databases adicionam schema (propriedades),
+relations, rollups, formulas e views (tabela, board, calendário...)
+sobre esse mesmo modelo.
 
----
+A análise completa que originou o projeto está em
+[`docs/analise-notion.md`](docs/analise-notion.md), as decisões de
+arquitetura em [`docs/arquitetura.md`](docs/arquitetura.md) e o modelo
+de dados aprovado em [`docs/modelo-de-dados.md`](docs/modelo-de-dados.md).
 
-## 📋 Pré-requisitos
+## Stack
 
-Antes de começar, certifique-se de ter instalado:
+- **Next.js 16 + TypeScript + React 19** — app e API (App Router)
+- **Tailwind CSS 4** — estilos
+- **Postgres + Drizzle ORM** — blocos com `properties jsonb`, busca FTS
+- **Editor de blocos** (TipTap/ProseMirror, schema próprio) — Fase 1
+- **Better Auth** — autenticação e workspaces — Fase 0
+- **WebSocket** — tempo real por invalidação no MVP (CRDT/Yjs como evolução)
+- **Redis** — presença, filas e automações
+- **R2/S3/MinIO** — arquivos
+- **pnpm** — gerenciador de pacotes; devcontainer pronto para Codespaces
 
-- **Node.js** >= 20.9 ([Download](https://nodejs.org/))
-- **pnpm** como gerenciador de pacotes
-
-Verifique a instalação:
-
-```bash
-node --version
-pnpm --version
-```
-
----
-
-## 🚀 Instalação
-
-1. **Clone ou faça download do repositório**
+## Como rodar
 
 ```bash
-git clone https://github.com/GShellDev/nextjs-codespaces-template.git
-cd nextjs-codespaces-template
-```
-
-2. **Instale as dependências**
-
-```bash
+cp .env.example .env.local
+docker compose up -d        # Postgres, Redis e MinIO locais
 pnpm install
-# Para outros gerenciadores, pode ser necessário atualizar e versionar
-# uma lockfile compatível antes de compartilhar o template.
+pnpm db:generate            # gera as migrations a partir do schema
+pnpm db:migrate
+pnpm dev                    # http://localhost:3000
 ```
 
----
+Verificações: `pnpm check` (lint + typecheck) e `pnpm build`.
 
-## 🐳 Desenvolvimento com Devcontainer e Codespaces
+## Roadmap
 
-Este projeto suporta [Dev Containers](https://containers.dev/) e [GitHub Codespaces](https://github.com/features/codespaces), oferecendo um ambiente de desenvolvimento consistente sem necessidade de instalação local.
+- [ ] **Fase 0 — Fundação:** auth, workspaces, membros, sidebar em árvore, lixeira
+- [ ] **Fase 1 — Editor de blocos:** menu `/`, arrastar/aninhar, atalhos Markdown
+- [ ] **Fase 2 — Databases:** propriedades, tabela/board, filtros, relation, rollup, formula
+- [ ] **Fase 3 — Colaboração:** comentários, menções, presença, permissões por página
+- [ ] **Fase 4 — Acabamento:** busca global, import/export Markdown e CSV, demo pública
 
-### VSCode Dev Container
+Fora do MVP, de propósito: offline completo, CRDT, automações,
+formulários, gráficos, timeline, API pública e agentes de IA.
 
-O projeto inclui configuração `.devcontainer` para usar com VSCode:
+## Estrutura
 
-**Requisitos:**
-
-- [VSCode](https://code.visualstudio.com/)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop)
-- Extensão [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers)
-
-**Instruções:**
-
-1. Abra a pasta do projeto no VSCode
-2. Pressione `F1` e execute o comando: `Dev Containers: Reopen in Container`
-3. VSCode vai construir e iniciar o container automaticamente
-4. Assim que pronto, execute: `pnpm dev`
-
-> **💡 Benefício:** Ambiente completamente isolado com todas as dependências pré-instaladas
-> **⚠️ Configure o Git:** O Devcontainer é um ambiente isolado e não herda suas configurações locais (nome, email, etc.). Saiba como configurar o git [aqui](###⚙️_Configuração_do_Git).
-
-### GitHub Codespaces
-
-Execute o projeto diretamente no navegador usando GitHub Codespaces:
-
-**Instruções:**
-
-1. No repositório GitHub, clique no botão verde `Code`
-2. Vá para a aba `Codespaces`
-3. Clique em `Create codespace on main`
-4. Espere o Codespace ser inicializado
-5. No terminal integrado, execute: `pnpm dev`
-6. Clique no botão de `Ports` e abra a porta `3000` para visualizar a aplicação
-
-**Configuração automática:**
-
-- Todo o ambiente é criado automaticamente baseado no `.devcontainer`
-- Não necessita instalação local de ferramentas
-- Disponível diretamente no navegador
-
-> **✨ Benefício:** Desenvolvimento completamente na nuvem, sem necessidade de máquina poderosa
-
----
-
-### ⚙️ Configuração do Git
-
-Por ser um ambiente isolado, o Devcontainer não herda suas configurações locais de Git.
-
-Configure seu nome e email antes de realizar commits:
-
-```bash
-git config --global user.name "Seu Nome"
-git config --global user.email "seu@email.com"
-```
-
----
-
-## 🎯 Começando
-
-### Modo Desenvolvimento
-
-Inicie o servidor de desenvolvimento:
-
-```bash
-pnpm dev
-```
-
-Abra [http://localhost:3000](http://localhost:3000) no seu navegador para ver o resultado.
-
-> **Dica:** O projeto aceita hot reload automático. Edite `src/app/page.tsx` e veja as mudanças em tempo real.
-
-### Modo Produção
-
-Para compilar e testar em ambiente de produção:
-
-```bash
-pnpm build
-pnpm start
-```
-
----
-
-## 📁 Estrutura de Projeto
-
-```
+```text
 src/
-├── api/              # Rotas API (Route Handlers)
-├── app/              # App Router do Next.js
-│   ├── layout.tsx    # Layout raiz
-│   ├── page.tsx      # Página inicial
-│   └── globals.css   # Estilos globais
-├── components/       # Componentes React reutilizáveis
-├── contexts/         # Context API para estado global
-├── hooks/            # Custom React hooks
-└── libs/
-    └── cn.ts         # Utilitários (ex: merge de classes Tailwind)
+  app/          rotas e páginas (App Router)
+  components/   componentes de UI e do editor
+  contexts/     estado global (React Context)
+  hooks/        hooks reutilizáveis
+  db/           schema Drizzle e conexão
+  libs/         modelo de blocos e utilitários
+  types/        tipos compartilhados
+docs/           análise, arquitetura e modelo de dados
 ```
-
----
-
-## ⚙️ Scripts Disponíveis
-
-| Comando         | Descrição                                        |
-| --------------- | ------------------------------------------------ |
-| `pnpm dev`       | Inicia servidor de desenvolvimento na porta 3000 |
-| `pnpm build`     | Compila para produção                            |
-| `pnpm start`     | Inicia servidor de produção                      |
-| `pnpm lint`      | Executa análise de código com ESLint               |
-| `pnpm typecheck` | Executa a verificação de tipos do TypeScript       |
-| `pnpm check`     | Executa lint e verificação de tipos               |
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-| Tecnologia                                   | Versão | Propósito       |
-| -------------------------------------------- | ------ | --------------- |
-| [Next.js](https://nextjs.org)                | 16.2.3 | Framework React |
-| [React](https://react.dev)                   | 19.2.3 | Biblioteca UI   |
-| [TypeScript](https://www.typescriptlang.org) | 5.x    | Type safety     |
-| [Tailwind CSS](https://tailwindcss.com)      | 4.x    | Styling         |
-| [ESLint](https://eslint.org)                 | 9.x    | Linting         |
-
----
-
-## 📝 Configuração
-
-### TypeScript
-
-O projeto está configurado com `tsconfig.json`. Ajuste conforme necessário:
-
-```json
-{
-    "compilerOptions": {
-        "target": "ES2020",
-        "lib": ["ES2020", "DOM", "DOM.Iterable"],
-        "strict": true,
-        "jsx": "react-jsx"
-    }
-}
-```
-
-### Tailwind CSS
-
-O Tailwind CSS está integrado pelo plugin `@tailwindcss/postcss` e pelas diretivas de `src/app/globals.css`. Customize o tema e as variáveis nesse arquivo.
-
-### ESLint
-
-As regras de linting estão em `eslint.config.mjs`. Atualize conforme suas necessidades de projeto.
-
----
-
-## 📚 Recursos e Documentação
-
-- 📖 [Documentação do Next.js](https://nextjs.org/docs) - Aprenda sobre features e API
-- 🎓 [Curso Next.js](https://nextjs.org/learn) - Tutorial interativo
-- 🎨 [Tailwind CSS Docs](https://tailwindcss.com/docs) - Guia essencial do Tailwind
-- 📘 [TypeScript Handbook](https://www.typescriptlang.org/docs/) - Referência completa
-
----
-
-## 🚢 Deployment
-
-### Vercel (Recomendado)
-
-A forma mais fácil de fazer deploy é usar a [Vercel Platform](https://vercel.com):
-
-1. Push seu código para GitHub
-2. Conecte seu repositório à Vercel
-3. Deploy automático em cada push
-
-[Documentação de Deploy Vercel](https://nextjs.org/docs/app/building-your-application/deploying)
-
-### Outras Plataformas
-
-- [Netlify](https://netlify.com)
-- [Railway](https://railway.app)
-- [AWS Amplify](https://aws.amazon.com/amplify/)
-- [Docker](https://www.docker.com/) (criando seu próprio container)
-
----
-
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas! Para contribuir:
-
-1. Faça um **fork** do projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
-3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
-4. Push para a branch (`git push origin feature/AmazingFeature`)
-5. Abra um **Pull Request**
-
-Please ensure your code follows the project's ESLint rules and is properly typed with TypeScript.
-
----
-
-## 📄 Licença
-
-Este projeto está licenciado sob a MIT License - veja o arquivo [`LICENSE`](LICENSE) para detalhes.
-
----
-
-## ❓ Suporte
-
-Se encontrar problemas ou tiver dúvidas:
-
-- Abra uma [Issue](https://github.com/GShellDev/nextjs-codespaces-template/issues)
-- Consulte a [documentação do Next.js](https://nextjs.org/docs)
-- Verifique as [perguntas frequentes](https://github.com/GShellDev/nextjs-codespaces-template/discussions)
-
----
-
-## 📞 Contato
-
-Desenvolvido com ❤️ por [GShellDev™](https://github.com/gshelldev)
