@@ -10,7 +10,8 @@
                 "esbenp.prettier-vscode",
                 "bradlc.vscode-tailwindcss",
                 "editorconfig.editorconfig",
-                "ms-azuretools.vscode-docker"
+                "ms-azuretools.vscode-docker",
+                "PKief.material-icon-theme"
             ],
             "settings": {
                 "editor.defaultFormatter": "esbenp.prettier-vscode",
