@@ -1,76 +1,71 @@
 {
-    "containerEnv": {
-        "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
-        "NEXT_TELEMETRY_DISABLED": "1"
-    },
-    "customizations": {
-        "vscode": {
-            "extensions": [
-                "dbaeumer.vscode-eslint",
-                "esbenp.prettier-vscode",
-                "bradlc.vscode-tailwindcss",
-                "editorconfig.editorconfig",
-                "ms-azuretools.vscode-docker",
-                "PKief.material-icon-theme"
-            ],
-            "settings": {
-                "editor.defaultFormatter": "esbenp.prettier-vscode",
-                "editor.formatOnSave": true,
-                "files.watcherExclude": {
-                    "**/.next/**": true,
-                    "**/node_modules/**": true
-                },
-                "npm.packageManager": "pnpm",
-                "search.exclude": {
-                    "**/.next": true,
-                    "**/node_modules": true
-                },
-                "terminal.integrated.defaultProfile.linux": "zsh"
-            }
-        }
-    },
-    "features": {
-        "ghcr.io/devcontainers/features/docker-in-docker:2": {
-            "moby": true
+  "containerEnv": {
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0",
+    "NEXT_TELEMETRY_DISABLED": "1"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "editorconfig.editorconfig",
+        "ms-azuretools.vscode-docker",
+        "PKief.material-icon-theme"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "files.watcherExclude": {
+          "**/.next/**": true,
+          "**/node_modules/**": true
         },
-        "ghcr.io/devcontainers/features/github-cli:1": {}
+        "npm.packageManager": "pnpm",
+        "search.exclude": {
+          "**/.next": true,
+          "**/node_modules": true
+        },
+        "terminal.integrated.defaultProfile.linux": "zsh",
+        "workbench.iconTheme": "material-icon-theme"
+      }
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {
+      "moby": true
     },
-    "forwardPorts": [
-        3000,
-        5432,
-        6379,
-        9000,
-        9001
-    ],
-    "hostRequirements": {
-        "cpus": 2,
-        "memory": "8gb",
-        "storage": "32gb"
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "forwardPorts": [3000, 5432, 6379, 9000, 9001],
+  "hostRequirements": {
+    "cpus": 2,
+    "memory": "8gb",
+    "storage": "32gb"
+  },
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:22-bookworm",
+  "name": "Block Editor (Codespaces)",
+  "portsAttributes": {
+    "3000": {
+      "label": "Next.js",
+      "onAutoForward": "notify"
     },
-    "image": "mcr.microsoft.com/devcontainers/typescript-node:22-bookworm",
-    "name": "Block Editor (Codespaces)",
-    "portsAttributes": {
-        "3000": {
-            "label": "Next.js",
-            "onAutoForward": "notify"
-        },
-        "5432": {
-            "label": "Postgres",
-            "onAutoForward": "silent"
-        },
-        "6379": {
-            "label": "Redis",
-            "onAutoForward": "silent"
-        },
-        "9000": {
-            "label": "MinIO API",
-            "onAutoForward": "silent"
-        },
-        "9001": {
-            "label": "MinIO Console",
-            "onAutoForward": "silent"
-        }
+    "5432": {
+      "label": "Postgres",
+      "onAutoForward": "silent"
     },
-    "postCreateCommand": "sudo corepack enable && pnpm install --frozen-lockfile",
-    "remoteUser": "node"
+    "6379": {
+      "label": "Redis",
+      "onAutoForward": "silent"
+    },
+    "9000": {
+      "label": "MinIO API",
+      "onAutoForward": "silent"
+    },
+    "9001": {
+      "label": "MinIO Console",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "sudo corepack enable && pnpm install --frozen-lockfile",
+  "remoteUser": "node"
 }
