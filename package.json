@@ -2,7 +2,7 @@
     "author": "Guilherme Augusto Frotas Sales (https://github.com/Frotas)",
     "description": "Monorepo do workspace colaborativo por blocos.",
     "devDependencies": {
-        "@commitlint/cli": "^19.8.1",
+        "@commitlint/cli": "^21.3.0",
         "@commitlint/config-conventional": "^19.8.1",
         "eslint": "^9.39.5",
         "eslint-config-next": "16.5.3",
