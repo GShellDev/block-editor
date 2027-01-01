@@ -13,3 +13,8 @@ const client = postgres(connectionString, { prepare: false });
 
 export const db = drizzle(client, { schema });
 export { schema };
+
+export async function checkDatabaseConnection(): Promise<boolean> {
+    const [row] = await client`select 1 as ok`;
+    return row?.ok === 1;
+}
